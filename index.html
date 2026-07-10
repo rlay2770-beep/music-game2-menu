@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R.LAY TECH - FREE GAME & MEDIA MENU</title>
+    <style>
+        :root {
+            --primary: #f1c40f;
+            --dark: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text: #ffffff;
+            --accent: #e67e22;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--dark); color: var(--text); padding: 15px; }
+        .container { max-width: 500px; margin: 0 auto; }
+        
+        .ad-banner { background: linear-gradient(135deg, #e67e22, #f1c40f); padding: 15px; border-radius: 12px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); color: #000; font-weight: bold; }
+        .ad-banner h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .ad-banner p { font-size: 0.9rem; opacity: 0.9; }
+
+        header { text-align: center; margin-bottom: 25px; }
+        header h1 { color: var(--primary); font-size: 1.6rem; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        header p { font-size: 0.85rem; color: #aaa; margin-top: 5px; }
+
+        .section-title { font-size: 1.1rem; color: var(--primary); margin: 20px 0 10px 0; border-left: 4px solid var(--accent); padding-left: 8px; }
+
+        .card-list { display: block; margin-bottom: 20px; }
+        .item-card { background-color: var(--card-bg); border-radius: 12px; padding: 12px; margin-bottom: 12px; display: block; border: 1px solid #444; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .item-header { display: table; width: 100%; margin-bottom: 8px; }
+        .item-icon-cell { display: table-cell; width: 55px; vertical-align: middle; }
+        .item-info-cell { display: table-cell; vertical-align: middle; padding-left: 10px; }
+        .item-action-cell { display: table-cell; vertical-align: middle; text-align: right; width: 100px; }
+        
+        .item-icon { width: 45px; height: 45px; border-radius: 10px; background-color: #444; display: block; text-align: center; line-height: 45px; font-size: 1.5rem; }
+        .item-title { font-size: 0.95rem; color: #fff; font-weight: bold; }
+        .item-meta { font-size: 0.75rem; color: #2ecc71; font-weight: bold; }
+        .item-meta.media-meta { color: #3498db; }
+        
+        .download-btn { background-color: var(--primary); color: #000; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 0.75rem; cursor: pointer; text-decoration: none; display: inline-block; }
+        
+        .media-player-wrapper { margin-top: 8px; background: #222; border-radius: 8px; padding: 5px; border: 1px solid #333; }
+        video { width: 100%; border-radius: 6px; display: block; background: #000; max-height: 220px; }
+        audio { width: 100%; display: block; margin-top: 2px; }
+
+        .admin-panel { background-color: #222; border-radius: 12px; padding: 15px; margin-top: 40px; border: 1px dashed #555; }
+        .admin-toggle { background: none; border: none; color: #888; font-size: 0.8rem; width: 100%; text-align: center; cursor: pointer; text-decoration: underline; margin-bottom: 10px; }
+        .admin-content { display: none; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.8rem; color: #bbb; margin-bottom: 4px; }
+        .form-group input { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #555; background-color: #333; color: #fff; font-size: 0.85rem; }
+        .save-btn { background-color: #2ecc71; color: #fff; border: none; width: 100%; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="ad-banner" id="adBanner">
+        <h3 id="adTitle">📢 R.LAY TECH</h3>
+        <p id="adDesc">လူကြီးမင်းတို့အတွက် စမတ်ကျသော နည်းပညာဝန်ဆောင်မှုများ</p>
+    </div>
+
+    <header>
+        <h1>🚖 R.LAY FREE ENTERTAINMENT 🎮</h1>
+        <p>ခရီးစဉ်အတွင်း ပျင်းဆsequence မရှိစေရန် ဂိမ်းများနှင့် သီချင်းများကို အခမဲ့ရယူပါ</p>
+    </header>
+
+    <div class="section-title">🎵 သီချင်းနှင့် ဗီဒီယို ကြော်ငြာများ</div>
+    <div class="card-list" id="mediaContainer"></div>
+
+    <div class="section-title">🎮 ဖျော်ဖြေရေး ဂိမ်းများ</div>
+    <div class="card-list" id="gameContainer"></div>
+
+    <div class="admin-panel">
+        <button class="admin-toggle" onclick="toggleAdmin()">⚙️ စနစ်ပြင်ဆင်ခန်း (Password လိုအပ်သည်)</button>
+        <div class="admin-content" id="adminContent">
+            <div class="form-group">
+                <label>📋 ကြော်ငြာခေါင်းစဉ်</label>
+                <input type="text" id="inputAdTitle" value="📢 R.LAY TECH">
+            </div>
+            <div class="form-group">
+                <label>📝 ကြော်ငြာအကြောင်းအရာ</label>
+                <input type="text" id="inputAdDesc" value="လူကြီးမင်းတို့အတွက် စမတ်ကျသော နည်းပညာဝန်ဆောင်မှုများ">
+            </div>
+            
+            <hr style="border-color: #444; margin: 15px 0;">
+            <h4 style="font-size: 0.9rem; margin-bottom: 10px; color: var(--primary);">➕ မီဒီယာလင့်ခ်များ ပြင်ဆင်ရန်</h4>
+            <div class="form-group">
+                <label>🎵 သီချင်း ၁ (MP4 Video Link)</label>
+                <input type="text" id="mediaVideo1" value="https://www.w3schools.com/html/mov_bbb.mp4">
+            </div>
+            <div class="form-group">
+                <label>🎵 သီချင်း ၂ (MP4 Video Link)</label>
+                <input type="text" id="mediaVideo2" value="https://www.w3schools.com/html/movie.mp4">
+            </div>
+            <div class="form-group">
+                <label>🎵 သီချင်း ၃ (MP3 Audio Link)</label>
+                <input type="text" id="mediaAudio1" value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+            </div>
+            
+            <button class="save-btn" onclick="saveData()">💾 အချက်အလက်များ အားလုံးသိမ်းဆည်းမည်</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const defaultGames = [
+        { name: "Subway Surfers", icon: "🏃", link: "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf" },
+        { name: "Candy Crush Saga", icon: "🍬", link: "https://play.google.com/store/apps/details?id=com.king.candycrushsaga" },
+        { name: "Extreme Car Driving", icon: "🚗", link: "https://play.google.com/store/apps/details?id=com.aim.racing" },
+        { name: "Football League 2026", icon: "⚽", link: "https://play.google.com/store/apps/details?id=com.football.league" }
+    ];
+
+    const defaultMedia = {
+        video1: "https://www.w3schools.com/html/mov_bbb.mp4",
+        video2: "https://www.w3schools.com/html/movie.mp4",
+        audio1: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    };
+
+    let currentGames = JSON.parse(localStorage.getItem('rlay_games')) || defaultGames;
+    let currentMedia = JSON.parse(localStorage.getItem('rlay_media')) || defaultMedia;
+    let currentAd = JSON.parse(localStorage.getItem('rlay_ad')) || { title: "📢 R.LAY TECH", desc: "လူကြီးမင်းတို့အတွက် စမတ်ကျသော နည်းပညာဝန်ဆောင်မှုများ" };
+
+    function renderPage() {
+        document.getElementById('adTitle').innerText = currentAd.title;
+        document.getElementById('adDesc').innerText = currentAd.desc;
+        document.getElementById('inputAdTitle').value = currentAd.title;
+        document.getElementById('inputAdDesc').value = currentAd.desc;
+        
+        document.getElementById('mediaVideo1').value = currentMedia.video1;
+        document.getElementById('mediaVideo2').value = currentMedia.video2;
+        document.getElementById('mediaAudio1').value = currentMedia.audio1;
+
+        const mediaContainer = document.getElementById('mediaContainer');
+        mediaContainer.innerHTML = `
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-icon-cell"><div class="item-icon">🎬</div></div>
+                    <div class="item-info-cell">
+                        <div class="item-title">အထူးဗီဒီယို တေးသီချင်း (၁)</div>
+                        <div class="item-meta media-meta">🎬 MP4 Video Promo</div>
+                    </div>
+                </div>
+                <div class="media-player-wrapper">
+                    <video controls preload="none"><source src="${currentMedia.video1}" type="video/mp4"></video>
+                </div>
+            </div>
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-icon-cell"><div class="item-icon">🎬</div></div>
+                    <div class="item-info-cell">
+                        <div class="item-title">အထူးဗီဒီယို တေးသီချင်း (၂)</div>
+                        <div class="item-meta media-meta">🎬 MP4 Video Promo</div>
+                    </div>
+                </div>
+                <div class="media-player-wrapper">
+                    <video controls preload="none"><source src="${currentMedia.video2}" type="video/mp4"></video>
+                </div>
+            </div>
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-icon-cell"><div class="item-icon">🎵</div></div>
+                    <div class="item-info-cell">
+                        <div class="item-title">သာယာငြိမ့်ငြောင်းသော အော်ဒီယိုတေးသီချင်း (၃)</div>
+                        <div class="item-meta media-meta">🎵 MP3 Audio Promo</div>
+                    </div>
+                </div>
+                <div class="media-player-wrapper">
+                    <audio controls preload="none"><source src="${currentMedia.audio1}" type="audio/mp3"></audio>
+                </div>
+            </div>
+        `;
+
+        const gameContainer = document.getElementById('gameContainer');
+        gameContainer.innerHTML = '';
+        currentGames.forEach(game => {
+            gameContainer.innerHTML += `
+                <div class="item-card">
+                    <div class="item-header">
+                        <div class="item-icon-cell"><div class="item-icon">${game.icon}</div></div>
+                        <div class="item-info-cell">
+                            <div class="item-title">${game.name}</div>
+                            <div class="item-meta">📶 100% Offline Game</div>
+                        </div>
+                        <div class="item-action-cell">
+                            <a href="${game.link}" target="_blank" class="download-btn">📥 DOWNLOAD</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function toggleAdmin() {
+        const pw = prompt("လျှို့ဝှက်နံပါတ် (Password) ရိုက်ထည့်ပါ:");
+        const savedPw = localStorage.getItem('rlay_admin_pw') || "1234";
+        if (pw === savedPw || pw === "1234") { 
+            document.getElementById('adminContent').style.display = "block";
+            alert("စနစ်ပြင်ဆင်ခွင့် ရရှိပါပြီဗျာ။");
+        } else if (pw !== null) {
+            alert("လျှို့ဝှက်နံပါတ် မှားယွင်းနေပါတယ်ဗျာ။");
+        }
+    }
+
+    function saveData() {
+        currentAd.title = document.getElementById('inputAdTitle').value;
+        currentAd.desc = document.getElementById('inputAdDesc').value;
+        localStorage.setItem('rlay_ad', JSON.stringify(currentAd));
+
+        currentMedia.video1 = document.getElementById('mediaVideo1').value;
+        currentMedia.video2 = document.getElementById('mediaVideo2').value;
+        currentMedia.audio1 = document.getElementById('mediaAudio1').value;
+        localStorage.setItem('rlay_media', JSON.stringify(currentMedia));
+
+        renderPage();
+        alert("မီဒီယာနှင့် သီချင်းကြော်ငြာ အချက်အလက်များ အားလုံး သိမ်းဆည်းပြီးပါပြီဗျာ။");
+        document.getElementById('adminContent').style.display = "none";
+    }
+
+    renderPage();
+</script>
+
+</body>
+      </html>
